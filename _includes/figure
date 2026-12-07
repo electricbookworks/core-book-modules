@@ -77,7 +77,16 @@ First let's replace non-ascii characters in the reference with ascii versions to
     {% endcapture %}
 {% endif %}
 
-<div class="figure{% if include.class %} {{ include.class }}{% endif %}{% unless include.source or include.more %} figure-no-source{% endunless %}{% if figure-has-caption == "false" %} figure-no-caption{% endif %}"{% if id %} id="{{ id | slugify }}"{% endif %} role="figure" {% if include.caption %}aria-labelledby="{{ figure-reference | slugify }}-caption"{% endif %}>
+{% assign slide-set-anchor = false %}
+{% assign figure-classes = include.class | split: " " %}
+{% if site.output == "web" or site.output == "app" %}
+    {% if figure-classes contains "summary" and id != "" %}
+        {% assign slide-set-anchor = true %}
+<div class="slide-set-anchor" id="{{ id | slugify }}"></div>
+    {% endif %}
+{% endif %}
+
+<div class="figure{% if include.class %} {{ include.class }}{% endif %}{% unless include.source or include.more %} figure-no-source{% endunless %}{% if figure-has-caption == "false" %} figure-no-caption{% endif %}"{% if id and slide-set-anchor == false %} id="{{ id | slugify }}"{% endif %} role="figure" {% if include.caption %}aria-labelledby="{{ figure-reference | slugify }}-caption"{% endif %}>
 
 <div class="figure-body">
 

@@ -48,8 +48,8 @@ const ebSlidesMoveSummaryMeta = function (slidelines) {
     // Put the summary meta at the end of the slideline
     slideline.insertAdjacentHTML('beforeend', summaryMeta.outerHTML)
 
-    // add the summary id to the slideline
-    slideline.id = summary.id
+    // Older HTML may still put the fragment ID on the summary figure.
+    if (summary.id) slideline.id = summary.id
 
     // remove the summary figure
     slideline.removeChild(summary)
@@ -82,7 +82,7 @@ const ebSlidesBuildNav = function (slidelines) {
       }
     }
     slideNavigationInsert += '" '
-    const slidelineID = slideline.getAttribute('id')
+    const slidelineID = slideline.querySelector('.slide-set-anchor')?.id || slideline.getAttribute('id')
     slideNavigationInsert += 'aria-label="' + slidelineID + ' thumbnails"'
     slideNavigationInsert += '>'
 
