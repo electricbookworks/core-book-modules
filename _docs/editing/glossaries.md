@@ -38,9 +38,10 @@ Put overrides in a `glossary-override.yml` file next to the relevant `glossary-u
 Run:
 
 ~~~ shell
-npm run eb -- glossary -b <book>
 npm run eb -- glossary -b <book> -l <language>
 ~~~
+
+Defaults to the parent language when the language option is omitted.
 
 This applies `glossary-override.yml` to `glossary-unified.yml` and writes the result to `glossary.yml` in the same folder. That `glossary.yml` is what `{% raw %}{% include glossary %}{% endraw %}` and `{% raw %}{% include definition %}{% endraw %}` use, so don't edit it by hand. If there is no overrides file, `glossary-unified.yml` is copied as is.
 
