@@ -82,7 +82,8 @@ const ebSlidesBuildNav = function (slidelines) {
       }
     }
     slideNavigationInsert += '" '
-    const slidelineID = slideline.querySelector('.slide-set-anchor')?.id || slideline.getAttribute('id')
+    const slideSetAnchor = slideline.querySelector('.slide-set-anchor')
+    const slidelineID = slideSetAnchor?.id || slideline.getAttribute('id')
     slideNavigationInsert += 'aria-label="' + slidelineID + ' thumbnails"'
     slideNavigationInsert += '>'
 
@@ -127,7 +128,11 @@ const ebSlidesBuildNav = function (slidelines) {
     slideNavigationInsert += '</ol>'
     slideNavigationInsert += '</nav>'
 
-    slideline.insertAdjacentHTML('afterbegin', slideNavigationInsert)
+    if (slideSetAnchor) {
+      slideSetAnchor.insertAdjacentHTML('afterend', slideNavigationInsert)
+    } else {
+      slideline.insertAdjacentHTML('afterbegin', slideNavigationInsert)
+    }
   })
 }
 
