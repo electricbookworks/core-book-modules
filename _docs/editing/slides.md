@@ -24,4 +24,6 @@ and after the last figure add
 
 `</div>`
 
+Link to a slide set using the ID generated from its summary figure's reference, for example `#figure-9-6b`.
+
 The template's interactive slides were developed in partnership between [The CORE Project](https://www.core-econ.org) and [Electric Book Works](https://electricbookworks).
