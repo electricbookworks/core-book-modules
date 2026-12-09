@@ -84,6 +84,14 @@ For this to work, the `gh` command-line tool needs to be signed in with write ac
 
 Only do this when you're sure the new PDF is the one you want to test against. Updating tells the template 'this is now correct'. If you update by mistake, you make the wrong PDF the reference, and later tests will trust it. When in doubt, open the PDF and check it first.
 
+To have the `gh` command-line tool installed automatically in new Codespaces, add the following to `.devcontainer/devcontainer.json`:
+
+```
+"features": {
+  "ghcr.io/devcontainers/features/github-cli:1": {}
+},
+```
+
 ## 'Canonical PDF check failed'
 
 Before it runs any tests, the template checks that each reference PDF still matches what's recorded in the settings file. Downloaded references are checked automatically as they're fetched. A reference kept locally – in the `_tests/pdf/canonical` folder, used only when a PDF couldn't be published to the canonicals repository – is checked too, and if it doesn't match you'll see a message that starts with 'Canonical PDF check failed', naming the book and PDF involved.
