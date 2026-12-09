@@ -153,8 +153,22 @@ at the top of the toc, put this in a nav element.{% endcomment %}
         <li class="toc-entry-title{% if page.url contains item.file %} active{% endif %}{% if item.class != nil %} {{ item.class }}{% endif %}">
             {% if item.file != nil %}<a href="{{ toc-path-to-file }}{{ item.file }}.html{% if item.id and item.id != "" %}#{{ item.id }}{% endif %}"
                {% if page.url contains item.file %}class="active"{% endif %}>{% endif %}
-                <span class="toc-entry-text">{{ item.label | markdownify | remove: '<p>' | remove: '</p>' | strip_newlines }} {% if themes != "" %}<span class="toc-theme-key">{% include theme-key themes=themes theme-type="inline" %}</span>{% endif %}</span>
+                <span class="toc-entry-text">{{ item.label | markdownify | remove: '<p>' | remove: '</p>' | strip_newlines }}
+                
+                    {% comment %} PDF needs theme keys inside this span for page-numbers to float after it.
+                    EPUB needs them inside the link, because the nav document allows only one a or span per li. {% endcomment %}
+                    {% unless site.output == "web" or site.output == "app" %}
+                        {% if themes != "" %}<span class="toc-theme-key">{% include theme-key themes=themes theme-type="inline" %}</span>{% endif %}
+                    {% endunless %}
+                
+                </span>
             {% if item.file != nil %}</a>{% endif %}
+
+            {% comment %} Web and app keys are links, so they must be outside the hyperlink for valid HTML. {% endcomment %}
+            {% if site.output == "web" or site.output == "app" %}
+                {% if themes != "" %}<span class="toc-theme-key">{% include theme-key themes=themes theme-type="inline" %}</span>{% endif %}
+            {% endif %}
+
             {% if item.children != nil %}
                 {% include toc start=item.children %}
             {% endif %}
