@@ -164,15 +164,18 @@
             .toc-theme-key {
                 white-space: nowrap;
 
+                // Overrides the block layout of section-heading keys.
+                // Line-height 0 stops the key from making the line taller.
                 .theme-key {
-                    display: inline-block;
+                    display: inline;
+                    height: auto;
+                    line-height: 0;
                     margin: 0;
 
-                    // Each dot. Overrides inherited .theme-key styles.
+                    // Each disc. The offset centres it on the x-height.
                     span {
-                        font-size: $font-size-default * 3;
-                        margin-right: 2pt;
-                        margin-bottom: -($line-height-default / 3);
+                        @include theme-disc($theme-disc-size-toc);
+                        vertical-align: -1pt;
                     }
                 }
             }

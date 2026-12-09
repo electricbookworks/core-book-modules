@@ -1,0 +1,128 @@
+// Theme legends and theme keys (The Economy capstone themes 17–22)
+// Adapted from v1 print-pdf.scss / screen-pdf.scss 'Capstone legends'.
+// v1 drew each disc as a large bullet glyph, positioned with font-specific
+// magic numbers. Here each disc is a CSS circle sized from the baseline grid,
+// so its position does not depend on font metrics.
+
+$theme-colors: (
+    17: $theme-17-color,
+    18: $theme-18-color,
+    19: $theme-19-color,
+    20: $theme-20-color,
+    21: $theme-21-color,
+    22: $theme-22-color
+);
+
+// Disc diameters
+$theme-disc-size-key: $line-height-default * 0.75; // above section headings
+$theme-disc-size-toc: $line-height-default * 0.55; // in TOC entries (see _pdf-toc.scss)
+$theme-disc-size-legend: $line-height-default * 0.6; // in legends
+
+// Draw a coloured disc, with a small gap after it.
+// Prince lets `content` replace an element's own text (e.g. '18').
+// With no text, an inline-block's baseline is its bottom edge,
+// so vertical-align positions the disc predictably.
+@mixin theme-disc($size) {
+    content: "";
+    display: inline-block;
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    font-size: 0;
+    line-height: 0;
+    margin: 0 ($size * 0.2) 0 0;
+}
+
+// Legend: a sidenote listing the themes, each with its disc.
+// The contents page overrides this layout in _pdf-toc.scss.
+.theme-legend {
+    @include sidenote();
+    font-family: $font-text-secondary;
+    font-size: $font-size-default * 0.7;
+    line-height: $line-height-default;
+
+    .theme-legend-heading {
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        margin: 0 0 0 ($line-height-default * 2);
+    }
+
+    .theme-legend-list {
+        list-style: none;
+        margin: 0;
+
+        // Hanging indent, so the disc sits on the first line of its label
+        li {
+            display: block;
+            padding: 0 0 0 $line-height-default;
+            text-indent: -($line-height-default);
+            line-height: $line-height-default;
+
+            &:before {
+                @include theme-disc($theme-disc-size-legend);
+                vertical-align: middle;
+                margin-right: $line-height-default - $theme-disc-size-legend;
+            }
+        }
+    }
+
+    // When given as an example, the legend must be in the running text area
+    &.theme-legend-example {
+        float: none;
+        margin-outside: 0;
+    }
+}
+
+// Hide the SVG circles, which are for web display only
+.theme-legend-theme {
+    svg {
+        display: none;
+    }
+}
+
+// Theme keys: a row of discs on its own line above the section heading
+.theme-key {
+    display: block;
+    height: $line-height-default;
+    line-height: $line-height-default;
+    font-size: 0; // hide the whitespace between discs
+    margin: $line-height-default 0 0 0;
+    text-indent: 0;
+    page-break-after: avoid;
+
+    // Sit the discs on the bottom of the line, just above the heading
+    span {
+        @include theme-disc($theme-disc-size-key);
+        vertical-align: bottom;
+    }
+
+    // Remove space between the key and the element it precedes
+    & + * {
+        margin-top: 0;
+    }
+
+    // No space above when following certain elements
+    h1 + &,
+    h1 + .theme-legend + & {
+        margin-top: 0;
+    }
+
+    // At the top of a page, so no space above
+    &.page-break-before {
+        margin-top: 0;
+    }
+
+    // The unit-opener summary key repeats the section keys, so hide it
+    &.hide-theme-key {
+        display: none;
+    }
+}
+
+// Disc colours, for keys and legends
+@each $theme, $color in $theme-colors {
+    .theme-key-#{$theme},
+    .theme-legend-theme-#{$theme}:before {
+        background-color: $color;
+    }
+}

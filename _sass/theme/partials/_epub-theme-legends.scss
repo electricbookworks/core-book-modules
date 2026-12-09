@@ -1,0 +1,92 @@
+// Theme keys and legends
+// Ported from v1 (core/_sass/epub.scss): each theme
+// number shows as white text in a pill of its theme colour.
+
+$theme-colors: (
+  17: $theme-17-color,
+  18: $theme-18-color,
+  19: $theme-19-color,
+  20: $theme-20-color,
+  21: $theme-21-color,
+  22: $theme-22-color
+);
+
+@mixin theme-pill($color) {
+  background-color: $color;
+  border-radius: 1em;
+  color: white;
+  display: inline-block;
+  font-family: $font-text-secondary;
+  font-size: 0.75em;
+  font-weight: bold;
+  line-height: 1.5;
+  padding: 0 0.4em;
+  text-indent: 0;
+}
+
+// Section keys: a line of pills before a heading
+.theme-key {
+  margin: $line-height-default 0 0 0;
+  page-break-after: avoid;
+  text-indent: 0;
+
+  // Remove space between the key and the element it precedes
+  & + * {
+    margin-top: 0;
+  }
+
+  // No space above when following certain elements
+  h1 + &,
+  h1 + .theme-legend + & {
+    margin-top: 0;
+  }
+
+  &.page-break-before {
+    margin-top: 0;
+  }
+
+  // Keys for subheadings
+  &.hide-theme-key {
+    display: none;
+  }
+}
+
+// Legends: a list of theme numbers and names
+.theme-legend {
+  font-family: $font-text-secondary;
+  font-size: $font-size-default * $font-size-smaller;
+  margin: $line-height-default 0;
+
+  .theme-legend-heading {
+    font-weight: bold;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-indent: 0;
+    text-transform: uppercase;
+  }
+
+  .theme-legend-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      margin: 0.25em 0;
+    }
+  }
+
+  // The legend link wraps the number and name
+  .theme-key-theme {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+// Scoped so the pill applies to the key spans and the legend
+// number spans, not to the legend links that share the class.
+@each $theme, $color in $theme-colors {
+  .theme-key .theme-key-#{$theme},
+  .theme-legend-theme-#{$theme} .theme-key-theme > span {
+    @include theme-pill($color);
+  }
+}
