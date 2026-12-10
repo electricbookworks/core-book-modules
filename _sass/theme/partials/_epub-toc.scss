@@ -43,6 +43,12 @@
           width: $line-height-default * 0.75;
         }
   
+        // Inline theme keys after the entry text
+        .toc-theme-key .theme-key {
+          display: inline;
+          margin: 0 0 0 0.25em;
+        }
+
         a {
           color: inherit;
   

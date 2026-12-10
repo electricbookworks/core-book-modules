@@ -83,6 +83,19 @@
           }
         }
       }
+
+      // Inline theme keys in TOC: show the coloured discs only.
+      // Keep labels for screen readers; the link title gives the name on hover.
+      .toc-theme-key {
+        .theme-key {
+          display: inline-block;
+          margin: 0 0 0 0.25em;
+        }
+      }
+
+      .theme-key-label {
+        @include visuallyhidden;
+      }
     }
   }
 }

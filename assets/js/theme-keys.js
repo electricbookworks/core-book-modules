@@ -41,6 +41,11 @@ function relocateThemeKeys () {
   )
 
   wrappers.forEach(function (wrapper) {
+    // Leave TOC theme keys in place: they belong beside their TOC entry.
+    if (wrapper.closest('.toc-theme-key')) {
+      return
+    }
+
     // Drop the opener summary key: it repeats the per-section keys below it.
     if (wrapper.classList.contains('hide-theme-key')) {
       wrapper.parentNode.removeChild(wrapper)
