@@ -1,14 +1,16 @@
-// Top-level test orchestrator. Dispatches to a test suite based on the
-// requested --format. New suites (web, epub, links, unit) can be added
-// here as they are built.
+// Top-level test orchestrator.
 
-const pdf = require('./pdf')
-const explicitOption = require('../../_tools/run/helpers/lib/explicitOption.js')
+const explicitOption = require('../run/helpers/lib/explicitOption.js')
 
 // Run tests. Returns a Promise resolving to { passed }.
 async function run (argv) {
+  if (argv.indexes) {
+    if (argv.update) throw new Error('--update is only supported for PDF regression tests.')
+    return require('./indexes/validate').run(argv)
+  }
+
   if (argv.update) {
-    return pdf.update(argv)
+    return require('./pdf').update(argv)
   }
 
   // --format defaults to 'web', so only treat it as a filter when the
@@ -17,7 +19,7 @@ async function run (argv) {
   const format = explicitOption('format') ? argv.format : null
 
   if (!format || format === 'print-pdf' || format === 'screen-pdf') {
-    return pdf.run(argv)
+    return require('./pdf').run(argv)
   }
 
   console.log('No tests implemented for format "' + format + '" yet.')
