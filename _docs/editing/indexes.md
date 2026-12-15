@@ -63,13 +63,15 @@ Then, if you absolutely must have the page number exactly right, then you can ad
 To <!--index: Holmes, Sherlock --> Sherlock Holmes <!--index: Adler, Irene --> she is always THE woman. I have seldom heard him mention her under any other name.
 ```
 
-If the entry in the actual index contains italics, do not add any italic markup to your `index:` comments. For example, if your index contains an italic entry for the ship *HMS Queen Elizabeth*, your index entry would still just be:
+In CORE books, use the same italic markup in the `index:` comment and in the index list. For example:
 
 ```md
 <!-- index:
-HMS Queen Elizabeth -->
+*HMS Queen Elizabeth*
+-->
 ```
 
+This differs from Electric Book Template projects, where markers omit italic markup.
 
 ### Nested entries
 
@@ -120,7 +122,7 @@ To end a range for a nested entry, the tilde goes at the start of the entire lin
 -->
 ```
 
-It's important to always close your ranges! And remember that a tag between block elements (paragraphs, blockquotes, etc.) targets the element *following* the tag. So you'd place your range-closing tag immediately *before* the last paragraph about Camus.
+Always close a range on the same source page where it opened. A tag between block elements (paragraphs, blockquotes, etc.) targets the element *following* the tag, so place the range-closing tag immediately *before* the last paragraph about Camus.
 
 
 ### Creating the index list
@@ -143,7 +145,7 @@ Then in the markdown file for the index itself, you create a list of entries, us
 {:.reference-index}
 ```
 
-Don't confuse the syntax of this list with that used for your tags. You do not include the hyphens used for concept-range tags. And you must include subentries as nested list items, not using double backslashes. For instance, an index with the nested entries and page ranges might look like this:
+Don't confuse the syntax of this list with that used for your tags. Do not include range tildes in the list. Indent nested list items by two spaces per level instead of using double backslashes. For instance, an index with the nested entries and page ranges might look like this:
 
 ``` md
 - Camus, Albert
@@ -151,6 +153,20 @@ Don't confuse the syntax of this list with that used for your tags. You do not i
   - Camus, Albert
 {:.reference-index}
 ```
+
+### Validating index markers
+
+Before refreshing the index database in a CORE project, run:
+
+```sh
+npm run eb -- test --indexes --book microeconomics
+```
+
+Omit `--book` to check all books in their main languages. Use `--language es` to select a translation and `--format print-pdf` to select a different file list (the default is `web`). This command checks the source without building the book or updating its index. Bare `npm run eb -- test` still runs PDF regression tests.
+
+The validator reports file and line numbers for malformed markers, invalid nesting and spacing, unmatched range endpoints, and terms that don't match the complete index-list hierarchy, including case and italics. It also checks for list entries that have no link-producing marker, except headings, grouping parents and *see* references. Issues cause a nonzero exit status.
+
+The validator uses the selected output's file list but doesn't render Liquid or inspect generated links. A term with no tildes is a point reference: the validator can't tell whether you intended it to start or end a range.
 
 ### Generating the index database
 

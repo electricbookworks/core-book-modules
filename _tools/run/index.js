@@ -28,6 +28,8 @@ const argv = require('yargs') // eslint-disable-line no-unused-vars
   // Check that option values provided are valid.
   // For now, we only check the --book value.
   .check(function (argv) {
+    // Index validation selects and checks its own books.
+    if (argv._[0] === 'test' && argv.indexes) return true
     return helpers.bookIsValid(argv)
   })
 

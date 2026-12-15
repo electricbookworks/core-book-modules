@@ -4,10 +4,14 @@
 const test = require('../../test')
 
 exports.command = 'test'
-exports.desc = 'Run tests (currently PDF visual regression)'
+exports.desc = 'Run PDF visual regression or validate book indexes'
 
 exports.builder = function (yargs) {
   return yargs
+    .option('indexes', {
+      description: 'Validate book index markers and reference lists instead of running PDF tests',
+      type: 'boolean'
+    })
     .option('update', {
       description: 'Update the canonical reference instead of comparing against it',
       type: 'boolean',
