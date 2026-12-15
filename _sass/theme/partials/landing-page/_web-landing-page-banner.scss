@@ -14,6 +14,15 @@
       align-self: center;
       max-width: 31rem;
       justify-self: center;
+      // Centre images narrower than the wrapper (e.g. portrait covers)
+      text-align: center;
+
+      // Fit the image in a 31rem x 25rem box, so portrait covers
+      // are not much taller than landscape images like TE2's mockup
+      img {
+        max-height: 25rem;
+        width: auto;
+      }
     }
 
     .landing-page-banner-top {
